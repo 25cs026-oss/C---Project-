@@ -1,0 +1,46 @@
+{
+    // Version of the debug configuration schema (0.2.0 is the current standard)
+    "version": "0.2.0",
+    // Array of debug configurations available in this workspace
+    "configurations": [
+        {
+            // Name of this debug configuration (displayed in the debug dropdown)
+            "name": "Debug app.exe",
+            // Debugger type: cppdbg is the C/C++ debugger adapter
+            "type": "cppdbg",
+            // Request type: "launch" means we're starting a new process
+            "request": "launch",
+            // Path to the executable to debug
+            "program": "${workspaceFolder}/app_new.exe",
+            // Command-line arguments to pass to the program (empty in this case)
+            "args": [],
+            // If true, execution stops at the program's entry point; false means run normally
+            "stopAtEntry": false,
+            // Current working directory for the debugged program (use workspace folder)
+            "cwd": "${workspaceFolder}",
+            // Environment variables to set for the debugged process (empty in this case)
+            "environment": [],
+            // If false, console output appears in VS Code Debug Console (not a separate window)
+            "externalConsole": false,
+            // Machine Interface mode: "gdb" specifies we're using GNU Debugger
+            "MIMode": "gdb",
+            // Full path to the gdb executable (MinGW version at msys64/ucrt64)
+            "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
+            // Setup commands executed when gdb starts (configure debugger behavior)
+            "setupCommands": [
+                {
+                    // Description of this setup command
+                    "description": "Enable pretty-printing for gdb",
+                    // GDB command: enable pretty-printing for better variable display
+                    "text": "-enable-pretty-printing",
+                    // If true, ignore failures in this command and continue
+                    "ignoreFailures": true
+                }
+            ],
+            // VS Code task to execute before starting the debugger (builds the project)
+            "preLaunchTask": "build chess_gui",
+            // Task to run after debugging stops (empty means no action)
+            "postDebugTask": ""
+        }
+    ]
+}

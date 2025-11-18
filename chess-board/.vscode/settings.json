@@ -1,0 +1,17 @@
+{
+  // CMake configuration arguments passed to the cmake configure step
+  // Sets the CMAKE_PREFIX_PATH to help CMake find SDL2 libraries
+  "cmake.configureArgs": ["-DCMAKE_PREFIX_PATH=d:/Project/chess-board/lib/cmake"],
+  // Specify CMake generator to use (MinGW Makefiles for Windows MinGW toolchain)
+  "cmake.generator": "MinGW Makefiles",
+  // Include paths for IntelliSense: tells VS Code where to find header files
+  // This array contains paths where C/C++ headers are located
+  "C_Cpp.includePath": [
+    // Project root include directory
+    "${workspaceFolder}/include",
+    // SDL2 headers directory (nested structure)
+    "${workspaceFolder}/include/SDL2/include"
+  ],
+  // IntelliSense engine: "default" uses the built-in VS Code C/C++ intellisense
+  "C_Cpp.intelliSenseEngine": "default"
+}

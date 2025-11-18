@@ -1,0 +1,44 @@
+{
+    // Specifies the version of the tasks schema (2.0.0 is the current standard)
+    "version": "2.0.0",
+    // Array of task definitions for the project
+    "tasks": [
+        {
+            // Label identifying this task (used for preLaunchTask and manual invocation)
+            "label": "build chess_gui",
+            // Task type: "shell" means execute a shell command
+            "type": "shell",
+            // The command to execute: gcc (GNU C Compiler)
+            "command": "gcc",
+            // Arguments passed to the gcc command
+            "args": [
+                // Source file to compile
+                "src/chess_gui.c",
+                // Include path for project headers
+                "-I${workspaceFolder}/include",
+                // Include path for SDL2 headers
+                "-I${workspaceFolder}/include/SDL2/include",
+                // Library search path for SDL2 libraries
+                "-L${workspaceFolder}/lib",
+                // Link with mingw32 (MinGW runtime library)
+                "-lmingw32",
+                // Link with SDL2main (SDL2 entry point)
+                "-lSDL2main",
+                // Link with SDL2 (main SDL2 library)
+                "-lSDL2",
+                // Output flag specifying the executable filename
+                "-o", "${workspaceFolder}/app_new.exe"
+            ],
+            // Configure this task as part of the build group
+            "group": {
+                // Mark as a "build" task type
+                "kind": "build",
+                // Make this the default build task (runs with Ctrl+Shift+B)
+                "isDefault": true
+            },
+            // Problem matcher: $gcc analyzes GCC output for compile errors/warnings
+            // This allows VS Code to display errors in the Problems panel
+            "problemMatcher": "$gcc"
+        }
+    ]
+}
